@@ -1,4 +1,4 @@
-# livekit-voice-agent
+# LiveKit Agents
 
 
 This project demonstrates a minimal voice agent built using the LiveKit Agents Python SDK.
