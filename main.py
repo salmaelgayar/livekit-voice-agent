@@ -4,6 +4,9 @@ from livekit.agents import AgentSession
 from livekit.plugins.openai import LLM
 
 from agent import FoodDeliveryAgent
+from providers import WhisperSTT, ElevenLabsTTS
+
+
 
 
 async def main():
@@ -31,6 +34,7 @@ async def main():
 
         print("Assistant:", response)
 
-
+stt = WhisperSTT()
+tts = ElevenLabsTTS()
 if __name__ == "__main__":
     asyncio.run(main())
