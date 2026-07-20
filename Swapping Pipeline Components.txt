@@ -1,0 +1,22 @@
+Swapping Pipeline Components
+
+The voice agent was designed using abstraction so that STT and TTS providers can be replaced without modifying the agent logic. Instead of calling a specific provider directly, the application depends on a common interface (SpeechToTextProvider and TextToSpeechProvider). Each provider implements the same methods, such as transcribe() for speech recognition and speak() for speech synthesis.
+
+To switch from Deepgram STT to OpenAI Whisper, only the provider class instantiated in the application changes. The remainder of the pipeline—including the AgentSession, LLM, function tools, and conversation flow—remains unchanged. The same approach applies to TTS providers such as ElevenLabs, Cartesia, or OpenAI TTS.
+
+This modular design reduces vendor lock-in, simplifies testing, and makes it easier to evaluate different providers based on accuracy, latency, pricing, or language support without changing the business logic of the voice agent.
+
+
+                Voice Agent
+
+                     │
+
+        ┌────────────┴────────────┐
+
+      STT                       TTS
+
+   Deepgram                ElevenLabs
+      │                         │
+   Whisper                 OpenAI TTS
+      │                         │
+ Google Speech             Cartesia
