@@ -31,7 +31,7 @@ Mock TTS (Console Output)
 ## Installation
 
 ```bash
-git clone https://github.com/yourusername/voice-agent-livekit.git
+git clone https://github.com/salmaelgayar/voice-agent-livekit.git
 
 cd voice-agent-livekit
 
